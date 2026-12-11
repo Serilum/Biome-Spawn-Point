@@ -1,10 +1,10 @@
 package com.serilum.biomespawnpoint.util;
 
-import com.natamus.collective.config.screen.DuskConfigRegistryIds;
-import com.natamus.collective.functions.ConfigFunctions;
-import com.natamus.collective.objects.IdAmount;
-import com.natamus.collective.worldcreation.WorldCreationRows;
-import com.natamus.collective.worldcreation.WorldCreationTab;
+import com.serilum.collective.config.screen.DuskConfigRegistryIds;
+import com.serilum.collective.functions.ConfigFunctions;
+import com.serilum.collective.objects.IdAmount;
+import com.serilum.collective.worldcreation.WorldCreationRows;
+import com.serilum.collective.worldcreation.WorldCreationTab;
 import com.serilum.biomespawnpoint.config.ConfigHandler;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraft.network.chat.Component;

@@ -1,8 +1,8 @@
 package com.serilum.biomespawnpoint.util;
 
-import com.natamus.collective.config.DuskConfig;
-import com.natamus.collective.functions.DataFunctions;
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.config.DuskConfig;
+import com.serilum.collective.functions.DataFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.biomespawnpoint.config.ConfigHandler;
 import com.serilum.biomespawnpoint.data.Constants;
 import com.serilum.biomespawnpoint.data.Variables;

@@ -1,6 +1,6 @@
 package com.serilum.biomespawnpoint.neoforge.config;
 
-import com.natamus.collective.config.DuskConfig;
+import com.serilum.collective.config.DuskConfig;
 import com.serilum.biomespawnpoint.util.Reference;
 import net.minecraft.client.gui.screens.Screen;
 import net.neoforged.fml.ModContainer;

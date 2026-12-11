@@ -22,14 +22,14 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.biomespawnpoint]]
     modId="collective"
     type="required"
-    versionRange="[8.83,)"
+    versionRange="[8.93,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.biomespawnpoint]]
     modId="minecraft"
     type="required"
-    versionRange="[26.3]"
+    versionRange="[26.4]"
     ordering="NONE"
     side="BOTH"
 

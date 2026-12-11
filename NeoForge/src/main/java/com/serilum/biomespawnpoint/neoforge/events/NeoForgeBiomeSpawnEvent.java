@@ -3,7 +3,7 @@ package com.serilum.biomespawnpoint.neoforge.events;
 import com.mojang.logging.LogUtils;
 import com.serilum.biomespawnpoint.cmds.CommandBiomeSpawnPoint;
 import com.serilum.biomespawnpoint.events.BiomeSpawnEvent;
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ServerLevelData;

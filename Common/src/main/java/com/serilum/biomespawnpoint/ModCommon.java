@@ -1,7 +1,7 @@
 package com.serilum.biomespawnpoint;
 
 
-import com.natamus.collective.services.Services;
+import com.serilum.collective.services.Services;
 import com.serilum.biomespawnpoint.config.ConfigHandler;
 import com.serilum.biomespawnpoint.data.Constants;
 import com.serilum.biomespawnpoint.util.SpawnBiomeFiles;

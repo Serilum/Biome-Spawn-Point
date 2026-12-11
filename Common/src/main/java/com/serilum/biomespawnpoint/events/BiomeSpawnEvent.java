@@ -1,6 +1,6 @@
 package com.serilum.biomespawnpoint.events;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.biomespawnpoint.data.Constants;
 import com.serilum.biomespawnpoint.data.Variables;
 import com.serilum.biomespawnpoint.util.Util;

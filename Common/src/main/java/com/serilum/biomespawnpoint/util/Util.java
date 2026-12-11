@@ -1,12 +1,12 @@
 package com.serilum.biomespawnpoint.util;
 
-import com.natamus.collective.config.DuskConfigModToggles;
-import com.natamus.collective.functions.BlockPosFunctions;
-import com.natamus.collective.functions.ConfigFunctions;
-import com.natamus.collective.functions.FeatureFunctions;
-import com.natamus.collective.functions.VillageSpawnFunctions;
-import com.natamus.collective.objects.IdAmount;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.config.DuskConfigModToggles;
+import com.serilum.collective.functions.BlockPosFunctions;
+import com.serilum.collective.functions.ConfigFunctions;
+import com.serilum.collective.functions.FeatureFunctions;
+import com.serilum.collective.functions.VillageSpawnFunctions;
+import com.serilum.collective.objects.IdAmount;
+import com.serilum.collective.services.Services;
 import com.serilum.biomespawnpoint.config.ConfigHandler;
 import com.serilum.biomespawnpoint.data.Constants;
 import net.minecraft.core.BlockPos;
