@@ -1,7 +1,9 @@
 package com.serilum.biomespawnpoint.events;
 
 import com.natamus.collective.functions.PlayerFunctions;
+import com.natamus.collective.functions.VillageSpawnFunctions;
 import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.biomespawnpoint.config.ConfigHandler;
 import com.serilum.biomespawnpoint.data.Constants;
 import com.serilum.biomespawnpoint.data.Variables;
 import com.serilum.biomespawnpoint.util.Reference;
@@ -77,10 +79,25 @@ public class BiomeSpawnEvent {
 		}
 
 		ServerLevel spawnLevel = Util.getDimensionSpawnLevel(level.getServer());
-		if (spawnLevel == null) {
+		if (spawnLevel != null) {
+			Util.teleportToDimensionSpawn((ServerPlayer)player, spawnLevel);
 			return;
 		}
 
-		Util.teleportToDimensionSpawn((ServerPlayer)player, spawnLevel);
+		if (!ConfigHandler.spawnNewPlayersInsideUndergroundBiomes) {
+			return;
+		}
+
+		ServerLevel serverLevel = (ServerLevel)level;
+		if (!serverLevel.dimension().equals(Level.OVERWORLD)) {
+			return;
+		}
+
+		BlockPos worldSpawnPos = serverLevel.getSharedSpawnPos();
+		if (!VillageSpawnFunctions.isUnderground(serverLevel, worldSpawnPos)) {
+			return;
+		}
+
+		player.teleportTo(worldSpawnPos.getX() + 0.5, worldSpawnPos.getY(), worldSpawnPos.getZ() + 0.5);
 	}
 }
