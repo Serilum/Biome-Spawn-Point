@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
@@ -20,6 +21,7 @@ public class ForgeBiomeSpawnEvent {
 		LevelEvent.CreateSpawnPosition.BUS.addListener(ForgeBiomeSpawnEvent::onWorldLoad);
 		RegisterCommandsEvent.BUS.addListener(ForgeBiomeSpawnEvent::registerCommands);
 		ServerStartedEvent.BUS.addListener(ForgeBiomeSpawnEvent::onServerStarted);
+		EntityJoinLevelEvent.BUS.addListener(ForgeBiomeSpawnEvent::onEntityJoin);
 	}
 
 	public static void registerCommands(RegisterCommandsEvent e) {
@@ -43,5 +45,9 @@ public class ForgeBiomeSpawnEvent {
 
 	public static void onServerStarted(ServerStartedEvent e) {
 		BiomeSpawnEvent.onServerStarted(e.getServer());
+	}
+
+	public static void onEntityJoin(EntityJoinLevelEvent e) {
+		BiomeSpawnEvent.onEntityJoin(e.getLevel(), e.getEntity());
 	}
 }

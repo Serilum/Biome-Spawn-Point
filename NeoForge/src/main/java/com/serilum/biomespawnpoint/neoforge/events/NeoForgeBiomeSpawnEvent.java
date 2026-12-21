@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ServerLevelData;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -36,5 +37,10 @@ public class NeoForgeBiomeSpawnEvent {
 	@SubscribeEvent
 	public static void onServerStarted(ServerStartedEvent e) {
 		BiomeSpawnEvent.onServerStarted(e.getServer());
+	}
+
+	@SubscribeEvent
+	public static void onEntityJoin(EntityJoinLevelEvent e) {
+		BiomeSpawnEvent.onEntityJoin(e.getLevel(), e.getEntity());
 	}
 }

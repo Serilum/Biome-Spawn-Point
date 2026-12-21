@@ -14,6 +14,7 @@ public class ConfigHandler extends DuskConfig {
 	@Entry(min = 256, max = 30000) public static int biomeSearchRadius = 6400;
 	@Entry(min = 0, max = 128) public static int minimumDistanceFromBiomeEdge = 16;
 	@Entry public static boolean preferSpawningOnLand = true;
+	@Entry public static boolean spawnNewPlayersInsideUndergroundBiomes = true;
 
 	public static void initConfig() {
 		configMetaData.put("spawnBiomes", Arrays.asList(
@@ -27,6 +28,9 @@ public class ConfigHandler extends DuskConfig {
 		));
 		configMetaData.put("preferSpawningOnLand", Arrays.asList(
 			"Whether the spawn point should be on land when the chosen biome also exists under water, like beaches that continue into the sea. A spot in water is only used when the biome has no land nearby."
+		));
+		configMetaData.put("spawnNewPlayersInsideUndergroundBiomes", Arrays.asList(
+			"Whether new players are teleported into the spawn biome when it is underground, like the lush caves."
 		));
 
 		DuskConfig.init(Reference.NAME, Reference.MOD_ID, ConfigHandler.class);

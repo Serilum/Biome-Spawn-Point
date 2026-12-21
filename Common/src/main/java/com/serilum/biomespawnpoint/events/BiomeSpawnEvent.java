@@ -1,12 +1,20 @@
 package com.serilum.biomespawnpoint.events;
 
-import com.serilum.collective.functions.WorldFunctions;
+import com.serilum.biomespawnpoint.config.ConfigHandler;
 import com.serilum.biomespawnpoint.data.Constants;
 import com.serilum.biomespawnpoint.data.Variables;
+import com.serilum.biomespawnpoint.util.Reference;
 import com.serilum.biomespawnpoint.util.Util;
+import com.serilum.collective.functions.PlayerFunctions;
+import com.serilum.collective.functions.VillageSpawnFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.LevelData.RespawnData;
 import net.minecraft.world.level.storage.ServerLevelData;
 
 public class BiomeSpawnEvent {
@@ -58,5 +66,36 @@ public class BiomeSpawnEvent {
 
 		Util.setWorldSpawn(spawnLevel, spawnPos);
 		Util.placeBonusChestIfEnabled(spawnLevel, spawnPos);
+	}
+
+	public static void onEntityJoin(Level level, Entity entity) {
+		if (level.isClientSide()) {
+			return;
+		}
+
+		if (!ConfigHandler.spawnNewPlayersInsideUndergroundBiomes) {
+			return;
+		}
+
+		if (!(entity instanceof Player player)) {
+			return;
+		}
+
+		if (!PlayerFunctions.isJoiningWorldForTheFirstTime(player, Reference.MOD_ID)) {
+			return;
+		}
+
+		ServerLevel serverLevel = (ServerLevel)level;
+		RespawnData worldSpawn = serverLevel.getRespawnData();
+		if (!serverLevel.dimension().equals(worldSpawn.dimension())) {
+			return;
+		}
+
+		BlockPos worldSpawnPos = worldSpawn.pos();
+		if (!VillageSpawnFunctions.isUnderground(serverLevel, worldSpawnPos)) {
+			return;
+		}
+
+		player.teleportTo(worldSpawnPos.getX() + 0.5, worldSpawnPos.getY(), worldSpawnPos.getZ() + 0.5);
 	}
 }

@@ -8,9 +8,11 @@ import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.collective.fabric.callbacks.CollectiveMinecraftServerEvents;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.ServerLevelData;
 
 public class ModFabric implements ModInitializer {
@@ -40,6 +42,10 @@ public class ModFabric implements ModInitializer {
 
 		ServerLifecycleEvents.SERVER_STARTED.register((MinecraftServer server) -> {
 			BiomeSpawnEvent.onServerStarted(server);
+		});
+
+		ServerEntityEvents.ENTITY_LOAD.register((Entity entity, ServerLevel serverLevel) -> {
+			BiomeSpawnEvent.onEntityJoin(serverLevel, entity);
 		});
 	}
 
